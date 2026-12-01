@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Usta Berber – Tıraş, saç kesimi, sakal</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#22211E;--surface:#2C2A26;--ink:#F4EEDF;--muted:#B1A992;--red:#EADFC6;--blue:#EADFC6;--line:#403D36;
+  --on-ink:#22211E;color-scheme:dark;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#22211E;--surface:#2C2A26;--ink:#F4EEDF;--muted:#B1A992;--red:#EADFC6;--blue:#EADFC6;--line:#403D36;--on-ink:#22211E;color-scheme:dark;}}
+:root[data-theme="light"]{--bg:#22211E;--surface:#2C2A26;--ink:#F4EEDF;--muted:#B1A992;--red:#EADFC6;--blue:#EADFC6;--line:#403D36;--on-ink:#22211E;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Manrope",system-ui,sans-serif}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.pole{height:2px;background:var(--red)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.01em;text-decoration:none}
+nav a{margin-left:18px;text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.hero{padding:56px 0 72px}
+.hero h1{font-size:clamp(40px,8vw,84px);max-width:13ch}
+.hero p{max-width:46ch;color:var(--muted);font-size:19px;margin:22px 0 30px}
+.btn{display:inline-block;background:var(--red);color:var(--on-ink);padding:15px 32px;border:0;border-radius:0;font:500 16px "Manrope",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--on-ink)}
+section{padding:64px 0}
+h2{font-size:clamp(28px,5vw,40px);margin-bottom:28px}
+.prices{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:8px 24px;max-width:640px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.row b{display:block;font-weight:600}
+.row small{color:var(--muted)}
+.row .p{font-weight:600;font-size:20px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}nav a{margin-left:12px}}
+label{display:block;font-weight:600;margin:18px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);font:inherit}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{padding:9px 14px;border:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--on-ink)}
+.slot:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+#msg{margin-top:20px;padding:14px;border-left:5px solid var(--red);background:var(--surface);display:none}
+table{border-collapse:collapse;width:100%}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:600}
+footer{background:var(--surface);color:var(--ink);border-top:1px solid var(--line);padding:32px 0 40px;margin-top:40px}
+footer p{margin:4px 0;opacity:.85}
+</style>
+</head>
+<body>
+<div class="pole" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">Usta Berber</a>
+    <nav><a href="#fiyatlar">Fiyatlar</a><a href="#randevu">Randevu</a><a href="#iletisim">İletişim</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>Keskin kesim, temiz tıraş.</h1>
+    <p>Saç, sakal ve geleneksel ustura tıraşı. Sıra beklemeden, randevunuzla gelin.</p>
+    <a class="btn" href="#randevu">Randevu al</a>
+  </div>
+
+  <section id="fiyatlar">
+    <h2>Fiyatlar</h2>
+    <div class="prices">
+      <div class="row"><div><b>Saç kesimi</b><small>Yıkama ve şekillendirme dahil · 30 dk</small></div><span class="p">250 ₺</span></div>
+      <div class="row"><div><b>Sakal tıraşı</b><small>Sıcak havlu ve ustura · 20 dk</small></div><span class="p">150 ₺</span></div>
+      <div class="row"><div><b>Saç + sakal</b><small>Tam bakım · 45 dk</small></div><span class="p">350 ₺</span></div>
+      <div class="row"><div><b>Çocuk tıraşı</b><small>12 yaş altı · 20 dk</small></div><span class="p">180 ₺</span></div>
+    </div>
+  </section>
+
+  <section id="randevu">
+    <h2>Randevu al</h2>
+    <div class="grid">
+      <form id="f" novalidate>
+        <label for="ad">Adınız</label>
+        <input id="ad" autocomplete="name" placeholder="Ad Soyad">
+        <label for="hz">Hizmet</label>
+        <select id="hz"><option>Saç kesimi</option><option>Sakal tıraşı</option><option>Saç + sakal</option><option>Çocuk tıraşı</option></select>
+        <label for="gun">Gün</label>
+        <input id="gun" type="date">
+        <label id="sl">Saat</label>
+        <div class="slots" id="slots" role="group" aria-labelledby="sl"></div>
+        <p><button class="btn" type="submit" style="margin-top:22px">Randevuyu onayla</button></p>
+        <div id="msg" role="status"></div>
+      </form>
+      <div>
+        <h3 style="font-size:24px;margin-bottom:12px">Çalışma saatleri</h3>
+        <table>
+          <tr><td>Pazartesi – Cumartesi</td><td>09.00 – 20.00</td></tr>
+          <tr><td>Pazar</td><td>Kapalı</td></tr>
+        </table>
+        <p style="color:var(--muted)">Randevusuz gelenler, boş yer olursa alınır.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer id="iletisim">
+  <div class="wrap">
+    <h3 style="font-size:26px;margin-bottom:12px">İletişim</h3>
+    <p>Adres: Örnek Mah. Atatürk Cad. No: 12, Ordu</p>
+    <p>Telefon: 0 (452) 000 00 00</p>
+  </div>
+</footer>
+<div class="pole" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var times=["09:00","10:00","11:00","12:00","13:30","14:30","15:30","16:30","17:30","18:30","19:00"];
+  var box=document.getElementById("slots"),chosen=null,day=document.getElementById("gun");
+  var t=new Date(),pad=function(n){return String(n).padStart(2,"0")};
+  day.min=day.value=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
+  function draw(){
+    box.innerHTML="";chosen=null;
+    var seed=day.value.split("-").join("")*1;
+    times.forEach(function(h,i){
+      var b=document.createElement("button");
+      b.type="button";b.className="slot";b.textContent=h;b.setAttribute("aria-pressed","false");
+      if((seed+i*7)%4===0)b.disabled=true;
+      b.onclick=function(){
+        box.querySelectorAll(".slot").forEach(function(x){x.setAttribute("aria-pressed","false")});
+        b.setAttribute("aria-pressed","true");chosen=h;
+      };
+      box.appendChild(b);
+    });
+  }
+  day.addEventListener("change",draw);draw();
+  document.getElementById("f").addEventListener("submit",function(e){
+    e.preventDefault();
+    var m=document.getElementById("msg"),ad=document.getElementById("ad").value.trim();
+    m.style.display="block";
+    if(!ad||!chosen||!day.value){m.textContent="Lütfen adınızı yazın, bir gün ve saat seçin.";return}
+    var d=day.value.split("-").reverse().join(".");
+    m.textContent=ad+", "+d+" günü saat "+chosen+" için "+document.getElementById("hz").value.toLowerCase()+" randevunuz alındı. Görüşmek üzere!";
+  });
+})();
+</script>
+</body>
+</html>
